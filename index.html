@@ -2601,10 +2601,25 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
 @media(max-width:767px){
   .winter-opening img{height:min(75vw,34svh);object-fit:contain;object-position:center}
 }
+@media(min-width:520px){
+  .gv-cover-inner{display:block;max-width:1160px;padding:clamp(18px,4vw,54px) clamp(18px,3vw,42px)}
+  .gv-opening-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,52px);align-items:center}
+  .gv-story-panel{border-radius:16px;overflow:hidden;background:#f7f1df}
+  .winter-opening{display:block;position:relative;margin:0;background:#263a30;aspect-ratio:4/3}
+  .winter-opening img,.winter-opening video{width:100%;height:100%;object-fit:contain}
+  .winter-opening img{display:block}
+  .winter-opening figcaption{position:absolute;bottom:10px;left:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px 10px 10px 2px;background:#fff9e9;color:#253829;font-size:clamp(.8rem,1.3vw,1.05rem);font-weight:700;line-height:1.35}
+  .winter-bridge{display:block;margin:0;padding:12px 16px;background:#f7f1df;color:#244735}
+  .winter-bridge p{font-weight:650}.winter-bridge strong{font-size:1.45rem}.winter-bridge small{font-size:.88rem}
+  .gv-cover h1{font-size:clamp(1.8rem,4vw,3.8rem);line-height:1.12;margin:8px 0}
+  .gv-cover h1 br{display:block}.gv-cover h1 em:before{content:none}
+  .gv-cover-actions .gv-chat{width:100%}.gv-cover-actions{display:block}
+  .gv-picker{margin:clamp(20px,3vw,36px) auto 0;max-width:680px}
+}
 @media(min-width:520px) and (max-width:767px){
-  .winter-opening{display:grid;grid-template-columns:minmax(165px,1fr) 1.45fr;align-items:center}
-  .winter-opening img,.winter-opening video{grid-column:2;grid-row:1;width:100%;height:min(52vw,45svh)}
-  .winter-opening figcaption{position:static;grid-column:1;grid-row:1;margin:12px}
+  .gv-ticket{flex-wrap:wrap}.gv-ticket-stub{border-right:0;padding:6px 12px 0}.gv-ticket-stub span{font-size:.82rem}
+  .gv-ticket-body{flex-basis:100%;padding:4px 12px 9px}
+  .gv-ticket-body strong{font-size:1.24rem}
 }
 @media(max-width:519px) and (max-height:660px){
   .winter-opening img{height:24svh}
@@ -2618,10 +2633,10 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
 <nav class="v5-nav"><div class="v5-shell v5-nav-inner"><a class="v5-brand" href="#top"><span class="v5-logo">G</span><strong>그린밸리</strong><small>FIVE-STAR</small></a><div class="v5-nav-menu"><a href="#courses">5개 골프장</a><a href="#rates">이용요금</a><a href="#membership">회원권</a><a href="#hotels">호텔</a><a href="#joining-steps">이용안내</a><a href="#faq">FAQ</a></div><a class="v5-pill-btn" href="https://pf.kakao.com/_xcxhFbs/chat">카톡 문의</a></div></nav>
 <!-- HERO -->
 
-<header class="gv-cover" id="top"><div class="gv-cover-inner"><div>
+<header class="gv-cover" id="top"><div class="gv-cover-inner"><div class="gv-opening-row"><div class="gv-story-panel">
 <figure class="winter-opening"><img src="./images/winter-golf-couple.jpg" width="1080" height="720" fetchpriority="high" alt="눈 오는 날, 부부가 여행 책자를 보며 계산기를 두드리는 모습"><video muted playsinline preload="none" aria-hidden="true"></video><figcaption>“여보, 지난번 골프여행은<br>둘이 총 450만원 들었잖아.”</figcaption></figure>
 <div class="winter-bridge"><p>회원으로 방콕에서 7일 치면<br><strong>1인 약 147만원</strong></p><small>항공 포함 예상액 · 입회금 별도</small></div>
-<p class="gv-mark" lang="en">GREEN VALLEY &nbsp; / &nbsp; FIVE-STAR</p>
+</div><div><p class="gv-mark" lang="en">GREEN VALLEY &nbsp; / &nbsp; FIVE-STAR</p>
 <h1>방콕 그린밸리<br><em>20년 골프회원권</em></h1>
 <p class="gv-intro">그린밸리CC 정식 발행 · 제휴 골프장 5곳 · 총 99홀</p>
 <div class="gv-ticket">
@@ -2632,7 +2647,7 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
 <p class="gv-inquiry-note">희망 월과 인원만 알려주세요. 쿠폰 적용 여부와 예상 여행비를 함께 확인해 드려요.</p>
 <div class="gv-adviser"><img src="./images/kim-daewoo.jpg" alt="" onerror="this.hidden=true">골퍼따요 김대우 팀장 · 카카오톡 상담</div>
 <div class="gv-secondary"><a href="#pick-title">회원권 가격</a><details class="gv-coupon-info" id="coupon-terms"><summary>쿠폰 사용 조건</summary><div class="gv-condition-copy"><p>신규 회원권 입회 고객 선착순 3명에게 제공하는 혜택입니다. 상담 예시 “부부가 5박을 가면 쿠폰을 몇 박 사용하고, 현지에서 얼마를 내나요?”</p><p>김대우 팀장에게 객실·인원별 차감 기준, 면제 항목, 사용기한과 제외일을 확인하세요.</p></div></details></div>
-</div><section class="gv-picker" aria-labelledby="pick-title"><h2 id="pick-title">주로 누구와 라운드하시나요?</h2>
+</div></div><section class="gv-picker" aria-labelledby="pick-title"><h2 id="pick-title">주로 누구와 라운드하시나요?</h2>
 <div class="gv-choices" role="group" aria-label="이용 유형"><button type="button" data-tier="0" aria-pressed="true">부부·두 분</button><button type="button" data-tier="1" aria-pressed="false">가족·지인</button><button type="button" data-tier="2" aria-pressed="false">법인·임직원</button></div>
 <div class="gv-result" aria-live="polite"><div class="gv-tier" id="pick-plan">Silver</div><p class="gv-price"><span id="pick-price">1,375만원</span> <small>입회금 · VAT 포함</small></p><p class="gv-terms" id="pick-terms">기명 1인 + 무기명 1인</p></div>
 <div class="gv-daily"><strong>하루 이용료</strong><p>1인 주중 <b>89,000원</b> · 주말 118,000원</p><small>주요 4개 구장 기준 · 그린피·숙박·식사 포함<br>항공, 카트·캐디피·팁 별도</small></div>
@@ -3835,7 +3850,7 @@ document.getElementById('consultForm').addEventListener('submit', () => {
 </script><script>
 (() => {
   const video = document.querySelector('.winter-opening video');
-  const motion = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');
+  const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   let started = false;
   const update = () => {
     if (!motion.matches) {
