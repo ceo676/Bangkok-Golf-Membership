@@ -2592,6 +2592,26 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
   .winter-bridge{padding-block:6px}.winter-bridge br{display:none}.winter-bridge strong{font-size:1.05rem;margin-left:4px}
   .gv-cover h1{font-size:1.38rem}.gv-cover h1 br{display:none}.gv-cover h1 em:before{content:" "}
 }
+</style><style>
+.winter-opening{background:#223a32}
+.winter-opening video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#223a32;pointer-events:none;opacity:0}
+.winter-opening video.playing{opacity:1}
+.winter-opening figcaption{z-index:1}
+.gv-inquiry-note{font-size:.94rem;line-height:1.5;color:#fff5db;margin-top:9px}
+@media(max-width:767px){
+  .winter-opening img{height:min(75vw,34svh);object-fit:contain;object-position:center}
+}
+@media(min-width:520px) and (max-width:767px){
+  .winter-opening{display:grid;grid-template-columns:minmax(165px,1fr) 1.45fr;align-items:center}
+  .winter-opening img,.winter-opening video{grid-column:2;grid-row:1;width:100%;height:min(52vw,45svh)}
+  .winter-opening figcaption{position:static;grid-column:1;grid-row:1;margin:12px}
+}
+@media(max-width:519px) and (max-height:660px){
+  .winter-opening img{height:24svh}
+  .winter-opening figcaption{position:static;border-radius:0;box-shadow:none;padding:4px var(--gutter)}
+  .winter-opening figcaption br{display:none}
+  .winter-opening video{height:24svh}
+}
 </style></head>
 <body class="antialiased">
 <!-- NAV -->
@@ -2599,7 +2619,7 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
 <!-- HERO -->
 
 <header class="gv-cover" id="top"><div class="gv-cover-inner"><div>
-<figure class="winter-opening"><img src="./images/winter-golf-couple.jpg" width="1080" height="720" fetchpriority="high" alt="눈 오는 날, 부부가 여행 책자를 보며 계산기를 두드리는 모습"><figcaption>“여보, 지난번 골프여행은<br>둘이 총 450만원 들었잖아.”</figcaption></figure>
+<figure class="winter-opening"><img src="./images/winter-golf-couple.jpg" width="1080" height="720" fetchpriority="high" alt="눈 오는 날, 부부가 여행 책자를 보며 계산기를 두드리는 모습"><video muted playsinline preload="none" aria-hidden="true"></video><figcaption>“여보, 지난번 골프여행은<br>둘이 총 450만원 들었잖아.”</figcaption></figure>
 <div class="winter-bridge"><p>회원으로 방콕에서 7일 치면<br><strong>1인 약 147만원</strong></p><small>항공 포함 예상액 · 입회금 별도</small></div>
 <p class="gv-mark" lang="en">GREEN VALLEY &nbsp; / &nbsp; FIVE-STAR</p>
 <h1>방콕 그린밸리<br><em>20년 골프회원권</em></h1>
@@ -2608,7 +2628,8 @@ a{text-decoration:none}section[id]{scroll-margin-top:80px}
   <div class="gv-ticket-stub"><span>선착순 3명</span></div>
   <div class="gv-ticket-body"><span>신규 입회 혜택</span><strong>방콕 <b>10박</b> 무료쿠폰</strong><small>약 90만원 상당</small></div>
 </div>
-<div class="gv-cover-actions"><a class="gv-chat" href="https://pf.kakao.com/_xcxhFbs/chat"><i aria-hidden="true"></i>카톡으로 10박 쿠폰 가능 여부 묻기</a></div>
+<div class="gv-cover-actions"><a class="gv-chat" href="https://pf.kakao.com/_xcxhFbs/chat"><i aria-hidden="true"></i>우리 일정에 쿠폰 쓰면 얼마예요?</a></div>
+<p class="gv-inquiry-note">희망 월과 인원만 알려주세요. 쿠폰 적용 여부와 예상 여행비를 함께 확인해 드려요.</p>
 <div class="gv-adviser"><img src="./images/kim-daewoo.jpg" alt="" onerror="this.hidden=true">골퍼따요 김대우 팀장 · 카카오톡 상담</div>
 <div class="gv-secondary"><a href="#pick-title">회원권 가격</a><details class="gv-coupon-info" id="coupon-terms"><summary>쿠폰 사용 조건</summary><div class="gv-condition-copy"><p>신규 회원권 입회 고객 선착순 3명에게 제공하는 혜택입니다. 상담 예시 “부부가 5박을 가면 쿠폰을 몇 박 사용하고, 현지에서 얼마를 내나요?”</p><p>김대우 팀장에게 객실·인원별 차감 기준, 면제 항목, 사용기한과 제외일을 확인하세요.</p></div></details></div>
 </div><section class="gv-picker" aria-labelledby="pick-title"><h2 id="pick-title">주로 누구와 라운드하시나요?</h2>
@@ -3811,5 +3832,27 @@ document.getElementById('coupon-terms').addEventListener('toggle', event => {
 document.getElementById('consultForm').addEventListener('submit', () => {
   window.dataLayer.push({event:'inquiry_click', channel:'sms'});
 });
+</script><script>
+(() => {
+  const video = document.querySelector('.winter-opening video');
+  const motion = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');
+  let started = false;
+  const update = () => {
+    if (!motion.matches) {
+      video.pause();
+      video.classList.remove('playing');
+      return;
+    }
+    if (started) return;
+    started = true;
+    video.src = './winter-couple-motion.mp4';
+    video.muted = true;
+    video.play().catch(() => { video.classList.remove('playing'); });
+  };
+  video.addEventListener('playing', () => { video.classList.toggle('playing', motion.matches); });
+  video.addEventListener('error', () => { video.classList.remove('playing'); });
+  motion.addEventListener('change', update);
+  update();
+})();
 </script></body>
 </html>
